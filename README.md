@@ -1,0 +1,1 @@
+Primer uporabe frida gadget-a za patchanje binary-ev

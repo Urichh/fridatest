@@ -1,0 +1,21 @@
+services:
+  cooking-nonna:
+    build: service
+    restart: unless-stopped
+    ports:
+      - '2222:2222'
+    command: >
+      socat -T 10000 -d -d
+      TCP-LISTEN:2222,reuseaddr,fork
+      EXEC:/chall/main 
+    volumes:
+      - './service/build:/chall:ro'
+      - './data:/data'
+
+  cleaner:
+    build: cleaner
+    restart: unless-stopped
+    volumes:
+      - "./data:/tmp/data"
+    depends_on:
+      - cooking-nonna
